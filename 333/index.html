@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador OS — Tema Vermelho/Preto</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="os-container" id="os-container">
+        <div class="desktop" id="desktop">
+            <!-- Ícones dinâmicos (serão populados via API) -->
+        </div>
+
+        <div class="taskbar" id="taskbar">
+            <div class="running-apps" id="running-apps-container"></div>
+
+            <div class="taskbar-center">
+                <button class="start-button" id="start-button" aria-label="Iniciar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+                </button>
+
+                <div class="quick-launch" id="quick-launch">
+                    <!-- Botões rápidos -->
+                    <button class="taskbar-icon" id="explorer-icon" title="Explorador">📁</button>
+                    <button class="taskbar-icon" id="browser-icon" title="Navegador">🌐</button>
+                </div>
+            </div>
+
+            <div class="system-tray" id="system-tray">
+                <div class="tray-icons" id="tray-icons">
+                    <div class="tray-icon" id="wifi-icon" title="Wi-Fi">📶</div>
+                    <div class="tray-icon" id="sound-icon" title="Som">🔊</div>
+                    <div class="tray-icon" id="battery-icon" title="Bateria">🔋</div>
+                </div>
+                <span id="current-time">00:00:00</span>
+                <div class="notification-area" id="notification-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Window template -->
+    <template id="window-template">
+        <div class="window" tabindex="0">
+            <div class="window-title-bar">
+                <div class="window-icon"></div>
+                <span class="window-title">Título</span>
+                <div class="window-controls">
+                    <button class="control-btn minimize-btn">−</button>
+                    <button class="control-btn maximize-btn">□</button>
+                    <button class="control-btn close-btn">×</button>
+                </div>
+            </div>
+            <div class="window-content"></div>
+            <div class="resize-handle" aria-hidden="true"></div>
+        </div>
+    </template>
+
+    <!-- Start menu template -->
+    <template id="start-menu-template">
+        <div id="startMenu" class="start-menu" style="display:none;">
+            <div class="start-menu-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar"></div>
+                    <div class="user-name">Usuário</div>
+                </div>
+                <div class="start-search">
+                    <input id="start-search-input" placeholder="Pesquisar apps, imagens..." />
+                </div>
+            </div>
+
+            <div class="start-menu-content">
+                <div class="pinned-apps" id="pinned-apps">
+                    <div class="section-title">Fixados</div>
+                    <div class="app-grid" id="app-grid"></div>
+                </div>
+
+                <div class="recommended-section">
+                    <div class="section-title">Imagens (API)</div>
+                    <div id="images-list" class="images-list"></div>
+                    <div class="images-controls">
+                        <button id="load-more-images" class="btn">Carregar mais</button>
+                        <button id="shuffle-wallpaper" class="btn">Trocar papel de parede</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="start-menu-footer">
+                <div class="power-options">
+                    <button class="power-btn" id="logout-btn" title="Desligar">⏻</button>
+                    <button class="power-btn" id="theme-toggle" title="Trocar tema">🌓</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Context menu -->
+    <div id="desktop-context" class="desktop-context" style="display:none;">
+        <ul>
+            <li id="ctx-refresh">Atualizar imagens</li>
+            <li id="ctx-wallpaper">Definir papel de parede aleatório</li>
+            <li id="ctx-theme">Alternar tema</li>
+        </ul>
+    </div>
+
+    <!-- Modal simples -->
+    <div class="modal" id="message-box" style="display:none;">
+        <div class="modal-content">
+            <p id="message-text"></p>
+            <button class="action-button" id="close-message-btn">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
